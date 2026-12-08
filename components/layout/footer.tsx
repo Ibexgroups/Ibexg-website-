@@ -124,16 +124,26 @@ export function Footer() {
                   {COMPANY.address.full}
                 </span>
               </li>
-              <li className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">
+              <li className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <a
-                  href={`tel:${COMPANY.phoneHref}`}
-                  className="text-sm text-white/60 transition-colors hover:text-gold"
-                >
-                  {COMPANY.phone}
-                </a>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href={`tel:${COMPANY.phone2Href}`}
+                    className="text-sm text-white/60 transition-colors hover:text-gold"
+                  >
+                    {COMPANY.phone2}
+                  </a>
+                  <a
+                    href={`https://wa.me/${COMPANY.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-white/60 transition-colors hover:text-gold"
+                  >
+                    WhatsApp {COMPANY.phone2}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">

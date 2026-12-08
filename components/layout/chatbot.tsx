@@ -134,8 +134,9 @@ export function Chatbot() {
         break;
       case "contact":
         reply(
-          `You can reach our leadership team directly:\n\nCEO ${COMPANY.ceo}\nEmail: ${ceoEmail}\nPhone: ${ceoPhone}\n\nOffice: ${COMPANY.address.full}\nGeneral: ${COMPANY.email} • ${COMPANY.phone}`,
+          `You can reach our leadership team directly:\n\nCEO ${COMPANY.ceo}\nEmail: ${ceoEmail}\nPhone: ${ceoPhone}\n\nOffice: ${COMPANY.address.full}\nGeneral: ${COMPANY.email}\nCall: ${COMPANY.phone} or ${COMPANY.phone2}\nWhatsApp: ${COMPANY.phone2}`,
           [
+            { label: `Call ${COMPANY.phone2}`, href: `tel:${COMPANY.phone2Href}` },
             { label: `Call ${ceoPhone}`, href: `tel:${COMPANY.phoneHref}` },
             { label: "Email the CEO", href: `mailto:${ceoEmail}` },
             {
@@ -183,10 +184,10 @@ export function Chatbot() {
     setStep("menu");
 
     reply(
-      `Thank you, ${finalLead.name.split(" ")[0]}! Your details are ready:\n\nTopic: ${leadTopic}\nPhone: ${finalLead.phone}\nDetail: ${trimmedText}\n\nTap "Send on WhatsApp" to share this with our team instantly, or call us at ${COMPANY.phone}.`,
+      `Thank you, ${finalLead.name.split(" ")[0]}! Your details are ready:\n\nTopic: ${leadTopic}\nPhone: ${finalLead.phone}\nDetail: ${trimmedText}\n\nTap "Send on WhatsApp" to share this with our team at ${COMPANY.phone2}, or call us at ${COMPANY.phone2}.`,
       [
         { label: "Send on WhatsApp", href: whatsappLink(summary), external: true },
-        { label: `Call ${COMPANY.phone}`, href: `tel:${COMPANY.phoneHref}` },
+        { label: `Call ${COMPANY.phone2}`, href: `tel:${COMPANY.phone2Href}` },
         { label: "Open Contact Page", href: "/contact" },
       ]
     );
@@ -218,7 +219,7 @@ export function Chatbot() {
       return reply("You're welcome! If you need anything else, I'm right here.");
     }
     return reply(
-      `I can help with selling or buying a gas station, our services, properties, fuel distribution, careers, or connecting you with our team. Please pick an option below — or reach us anytime at ${COMPANY.phone} / ${COMPANY.email}.`
+      `I can help with selling or buying a gas station, our services, properties, fuel distribution, careers, or connecting you with our team. Please pick an option below — or reach us anytime at ${COMPANY.phone2} / ${COMPANY.email}.`
     );
   }
 

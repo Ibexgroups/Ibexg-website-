@@ -5,6 +5,7 @@ export const COMPANY = {
   ceo: "Zaied Musleh",
   vicePresident: "Abdilaziz Altahri",
   manager: "Ali Sharwan",
+  presidentOfSales: "Jimmy Abdul",
   founded: 2006,
   tagline: "Strong Foundation • Smarter Futures • Lasting Legacy",
   description:
@@ -19,8 +20,10 @@ export const COMPANY = {
   },
   phone: "+1 (347) 613-9829",
   phoneHref: "+13476139829",
-  /** Digits only for wa.me links */
-  whatsapp: "13476139829",
+  phone2: "+1 (972) 514-4054",
+  phone2Href: "+19725144054",
+  /** Digits only for wa.me links. WhatsApp uses this number only. */
+  whatsapp: "19725144054",
   email: "info@ibexinvestment.com",
   contactEmail: "contact@ibexinvestment.com",
 } as const;
@@ -30,7 +33,7 @@ export const LEADERSHIP = [
     name: "Zaied Musleh",
     title: "Chief Executive Officer (CEO)",
     shortTitle: "CEO",
-    email: "zaid@ibexinvestment.com",
+    email: "zaid@ibexivests.com",
     phone: "+1 (347) 613-9829",
     phoneHref: "+13476139829",
   },
@@ -43,6 +46,13 @@ export const LEADERSHIP = [
     name: "Ali Sharwan",
     title: "Manager",
     shortTitle: "Manager",
+    email: "ali@ibexinvestment.com",
+  },
+  {
+    name: "Jimmy Abdul",
+    title: "President of Sales",
+    shortTitle: "President of Sales",
+    email: "jimmy@ibexinvestment.com",
   },
 ] as const;
 
@@ -128,48 +138,56 @@ export const WHY_CHOOSE_US = [
     description:
       "Nearly two decades of proven experience in gas station and convenience retail operations.",
     icon: "Calendar",
+    image: "/hero/01-refinery-dawn.jpg",
   },
   {
     title: "90+ Locations",
     description:
       "A strong operating footprint across multiple states in the United States.",
     icon: "MapPin",
+    image: "/hero/06-modern-gas.jpg",
   },
   {
     title: "$200M+ Asset Portfolio",
     description:
       "A substantial commercial real estate and fuel retail portfolio built for long-term value.",
     icon: "Shield",
+    image: "/hero/33-skyline-invest.jpg",
   },
   {
     title: "Multi-State Operations",
     description:
       "Experienced teams managing acquisitions, operations, and expansion across key U.S. markets.",
     icon: "Globe",
+    image: "/hero/18-shell-trails.jpg",
   },
   {
     title: "Trusted Fuel Brands",
     description:
       "Authorized dealer and operator partnerships with Exxon, Shell, Chevron, Valero, and Marathon.",
     icon: "Fuel",
+    image: "/hero/11-shell-night.jpg",
   },
   {
     title: "Franchise Strength",
     description:
       "National restaurant brands that enhance convenience store traffic and customer experience.",
     icon: "Utensils",
+    image: "/hero/08-timber-canopy.jpg",
   },
   {
     title: "Investor Partnerships",
     description:
       "Long-term sale-leaseback and Triple Net (NNN) structures designed for stable returns.",
     icon: "Users",
+    image: "/hero/21-shell-sunrise.jpg",
   },
   {
     title: "Continuous Expansion",
     description:
       "An active growth strategy focused on sustainable expansion and operational excellence.",
     icon: "TrendingUp",
+    image: "/hero/24-station-lit-night.jpg",
   },
 ] as const;
 
@@ -477,28 +495,6 @@ export const PORTFOLIO_LOCATIONS = [
     fuelContract: "Open Gas Contract",
     lat: 32.9545,
     lng: -96.6145,
-  },
-  {
-    id: "tx-4",
-    name: "Sulphur Springs Exxon (Joe's Grocery Mart)",
-    state: "Texas",
-    address: "1234 S Broadway St, Sulphur Springs, TX",
-    price: "$4,900,000",
-    status: "Available",
-    fuelContract: "Exxon",
-    lat: 33.1174284,
-    lng: -95.5957647,
-  },
-  {
-    id: "tx-5",
-    name: "Sulphur Springs Mobil (Bob's Grocery Mart)",
-    state: "Texas",
-    address: "1321 S Broadway St, Sulphur Springs, TX",
-    price: "$2,900,000",
-    status: "Available",
-    fuelContract: "Mobil",
-    lat: 33.1123387,
-    lng: -95.5967166,
   },
   // Oklahoma
   {

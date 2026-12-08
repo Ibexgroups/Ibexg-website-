@@ -24,6 +24,9 @@ export function FloatingContact() {
   const whatsappHref = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
     `Hi ${COMPANY.shortName}, I'd like to learn more about your investment opportunities.`
   )}`;
+  const callLinks = [
+    { href: COMPANY.phone2Href, label: COMPANY.phone2 },
+  ];
 
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     COMPANY.address.full
@@ -34,12 +37,12 @@ export function FloatingContact() {
       className="fixed bottom-[4.75rem] right-4 z-50 flex flex-col items-center gap-2.5 sm:bottom-[5.5rem] sm:right-5"
       aria-label="Quick contact"
     >
-      {/* WhatsApp */}
       <a
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label={`Chat on WhatsApp ${COMPANY.phone2}`}
+        title={`WhatsApp ${COMPANY.phone2}`}
         className={cn(
           btnBase,
           "bg-[#25D366] text-white shadow-[0_8px_22px_rgba(37,211,102,0.4)] hover:shadow-[0_10px_26px_rgba(37,211,102,0.5)] focus-visible:ring-[#25D366]"
@@ -48,17 +51,20 @@ export function FloatingContact() {
         <WhatsAppIcon className="h-5 w-5 sm:h-[1.35rem] sm:w-[1.35rem]" />
       </a>
 
-      {/* Call */}
-      <a
-        href={`tel:${COMPANY.phoneHref}`}
-        aria-label={`Call ${COMPANY.phone}`}
-        className={cn(
-          btnBase,
-          "bg-gold text-charcoal shadow-[0_8px_22px_rgba(212,175,55,0.35)] hover:bg-gold-light hover:shadow-[0_10px_26px_rgba(212,175,55,0.45)] focus-visible:ring-gold"
-        )}
-      >
-        <Phone className="h-4 w-4 sm:h-[1.15rem] sm:w-[1.15rem]" aria-hidden="true" />
-      </a>
+      {callLinks.map((item) => (
+        <a
+          key={item.href}
+          href={`tel:${item.href}`}
+          aria-label={`Call ${item.label}`}
+          title={`Call ${item.label}`}
+          className={cn(
+            btnBase,
+            "bg-gold text-charcoal shadow-[0_8px_22px_rgba(212,175,55,0.35)] hover:bg-gold-light hover:shadow-[0_10px_26px_rgba(212,175,55,0.45)] focus-visible:ring-gold"
+          )}
+        >
+          <Phone className="h-4 w-4 sm:h-[1.15rem] sm:w-[1.15rem]" aria-hidden="true" />
+        </a>
+      ))}
 
       {/* Location → Google Maps (office address) */}
       <a

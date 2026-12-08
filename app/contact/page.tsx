@@ -55,6 +55,20 @@ export default function ContactPage() {
                       >
                         {COMPANY.phone}
                       </a>
+                      <a
+                        href={`tel:${COMPANY.phone2Href}`}
+                        className="mt-1 block text-sm text-muted-foreground transition-colors hover:text-gold"
+                      >
+                        {COMPANY.phone2}
+                      </a>
+                      <a
+                        href={`https://wa.me/${COMPANY.whatsapp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 block text-sm text-muted-foreground transition-colors hover:text-gold"
+                      >
+                        WhatsApp {COMPANY.phone2}
+                      </a>
                     </div>
                   </div>
 

@@ -258,10 +258,10 @@ export function Hero() {
                 {COMPANY.address.full}
               </p>
               <a
-                href={`tel:${COMPANY.phoneHref}`}
+                href={`tel:${COMPANY.phone2Href}`}
                 className="inline-block text-sm font-medium text-gold transition-colors hover:text-gold-light sm:text-base"
               >
-                {COMPANY.phone}
+                {COMPANY.phone2}
               </a>
               <p className="pt-1 text-sm font-medium tracking-wide text-gold/90 sm:text-base">
                 Building America&apos;s Premier Fuel &amp; Real Estate Network
